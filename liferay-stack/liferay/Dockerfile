@@ -1,5 +1,5 @@
 # Use an official Liferay image as parent image
-FROM liferay/dxp:2026.q1.11-lts-d10.0.65-20260717090623
+FROM liferay/dxp:2025.q1.24-lts-slim-d10.0.37-20260519112150
 #FROM liferay/dxp:2025.q1.14-lts-d9.0.30-20250915061813
 
 # Copy the license key to the container ($LIFERAY_HOME is defined in the parent image)
