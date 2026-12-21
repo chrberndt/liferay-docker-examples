@@ -1,0 +1,22 @@
+services:
+  liferay:
+    build: ./liferay
+    container_name: liferay
+    ports:
+      - 8000:8000
+      - 8080:8080
+      - 127.0.0.1:11311:11311
+    environment:
+      - LIFERAY_NETWORK_HOST_ADDRESSES=["http://opensearch:9200"]
+  opensearch:
+    build: ./opensearch
+    container_name: opensearch
+    environment:
+      - cluster.name=LiferayOpenSearchCluster
+      - discovery.seed_hosts=opensearch
+      - cluster.initial_cluster_manager_nodes=opensearch
+      - node.name=opensearch
+      - "DISABLE_INSTALL_DEMO_CONFIG=true"
+      - "DISABLE_SECURITY_PLUGIN=true"
+    ports:
+      - 9200:9200
