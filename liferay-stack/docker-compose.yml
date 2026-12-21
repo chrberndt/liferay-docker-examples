@@ -54,6 +54,7 @@ services:
       ELASTIC_NETWORK_HOST_ADDRESS: http://elastic-1:9200
     volumes:
       - liferay-data:/opt/liferay/data
+      - ./mount/patching:/mnt/liferay/patching
 #      - liferay-work:/opt/liferay/work
 #  mysql:
 #    build: ./mysql
